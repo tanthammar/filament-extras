@@ -34,12 +34,14 @@ class AddressFields
                 ->rules(['bail', 'sometimes', 'min:2', 'max:3', new CountryCodeRule])
                 ->nullable(),
             TextInput::make($jsonColumnName . 'latitude')
+                ->numeric()
                 ->hidden(fn() => ! user()?->isSuperadmin())
                 ->saveIfHidden()
                 ->label(__('fields.latitude'))
                 ->rules(['bail', 'sometimes', new Latitude])
                 ->nullable(),
             TextInput::make($jsonColumnName . 'longitude')
+                ->numeric()
                 ->hidden(fn() => ! user()?->isSuperadmin())
                 ->saveIfHidden()
                 ->label(__('fields.longitude'))
