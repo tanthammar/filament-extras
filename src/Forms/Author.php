@@ -30,8 +30,9 @@ class Author
                 titleAttribute: 'name',
                 modifyQueryUsing: fn (Builder $query) => user()?->isSupport()
                     ? $query
-                    : $query->whereRelation('ownedTeams', 'id', userTeamId())
-                        ->orWhereRelation('teams', 'team_id', userTeamId())
+                    : $query->where(fn (Builder $q) => $q
+                        ->whereRelation('ownedTeams', 'id', userTeamId())
+                        ->orWhereRelation('teams', 'team_id', userTeamId()))
             )
             ->default(Auth::id())
             ->required();

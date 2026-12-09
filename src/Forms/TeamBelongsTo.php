@@ -49,12 +49,12 @@ class TeamBelongsTo
     {
         //Support can move items to any team the selected user is related to, no matter if it's owned or not
         if(user()->isSupport() && $userId = $get('user_id')) {
-            return $query->where('user_id', $userId)->orWhereRelation('users', 'user_id', $userId);
+            return $query->where(fn(Builder $q) => $q->where('user_id', $userId)->orWhereRelation('users', 'user_id', $userId));
         }
 
         //users can only select between their current team or owned teams
         //but if they don't own any team the current team is selected by default, and the field is disabled
-        return  $query->where(($belongsToMany ? 'team_id' : 'id'), userTeamId())
-            ->orWhere('user_id', user()->id);
+        return  $query->where(fn(Builder $q) => $q->where(($belongsToMany ? 'team_id' : 'id'), userTeamId())
+            ->orWhere('user_id', user()->id));
     }
 }
