@@ -11,7 +11,7 @@ class LegalName
         return TextInput::make($column)
             ->label(__('fields.legal_name'))
             ->nullable()
-            ->rules('bail|sometimes|alpha_dash_space_and')
+            ->rules('bail|sometimes|alpha_dash_space_and_apostrophe')
             ->nullable()
             ->helperText(__('fields.legal-name-hint'));
     }

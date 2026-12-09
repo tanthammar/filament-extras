@@ -20,7 +20,7 @@ class TranslatableName
             ->maxLength($max)
             ->requiredWithout("$column.en")
             //->saveAs(fn ($get, $state) => $state ?: $get("$column.en"))
-            ->rules(['alpha_dash_space_and']);
+            ->rules(['alpha_dash_space_and_apostrophe']);
 
         $enField = TextInput::make("$column.en")
             ->label(trans($label) . ' English')
@@ -29,7 +29,7 @@ class TranslatableName
             ->maxLength($max)
             ->requiredWithout("$column.sv")
             //->saveAs(fn ($get, $state) => $state ?: $get("$column.sv"))
-            ->rules(['alpha_dash_space_and']);
+            ->rules(['alpha_dash_space_and_apostrophe']);
 
         if ($unique && $table) {
             $svField->rules(fn (?Model $record) => [
