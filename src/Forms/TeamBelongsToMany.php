@@ -32,7 +32,6 @@ class TeamBelongsToMany
 
             }) //must come before relationship(), see Filament docs,
             ->validatedWhenNotDehydrated(false)
-            ->default([userTeamId()])//set to current team because the field is disabled for non-team owners
             ->relationship(
                 name: 'teams',
                 titleAttribute: 'name',
@@ -42,7 +41,6 @@ class TeamBelongsToMany
             ->columns(2)
 //            ->required() //do not make required, the organizer has a team_id, it does not have to belong to multiple teams
             ->rule('array')
-            ->ruleEach('exists:teams,id')
             ->ruleEachInOptions();
     }
 }
